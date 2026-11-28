@@ -55,6 +55,9 @@ func main() {
 	mux.HandleFunc("GET /register", h.RegisterPage)
 	mux.HandleFunc("POST /register", h.RegisterSubmit)
 
+	// Android APK (public — install before login)
+	mux.HandleFunc("GET /android/goshelf.apk", h.AndroidAPK)
+
 	// Library routes (protected)
 	mux.HandleFunc("GET /", h.RequireAuth(h.Library))
 	mux.HandleFunc("GET /authors/{id}", h.RequireAuth(h.AuthorBooks))

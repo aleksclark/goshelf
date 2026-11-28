@@ -22,8 +22,9 @@ templ Layout(title string, username string, isAdmin bool) {
 						<a href="/" class="text-sm text-gray-300 hover:text-white">Authors</a>
 						<a href="/series" class="text-sm text-gray-300 hover:text-white">Series</a>
 						<a href="/books" class="text-sm text-gray-300 hover:text-white">Books</a>
-					</div>
-					<div class="flex items-center gap-4">
+						<a href="/android/goshelf.apk" class="text-sm text-gray-300 hover:text-white">Android app</a>
+						</div>
+						<div class="flex items-center gap-4">
 						if isAdmin {
 							<a href="/admin/users" class="text-sm text-gray-300 hover:text-white">Users</a>
 						}

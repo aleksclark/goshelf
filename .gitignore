@@ -6,3 +6,4 @@ goshelf.db
 *_templ.go
 /tmp/
 .env
+static/*.apk

@@ -27,8 +27,10 @@ RUN apk --no-cache add ca-certificates
 WORKDIR /app
 
 COPY --from=builder /app/goshelf .
+COPY static /app/static
 
 EXPOSE 8080
+ENV ANDROID_APK_PATH=/app/static/goshelf.apk
 
 ENV LISTEN_ADDR=:8080
 ENV DB_PATH=/data/goshelf.db
