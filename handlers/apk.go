@@ -7,6 +7,21 @@ import (
 )
 
 func apkPath() string {
+	cands := []string{
+		os.Getenv("ANDROID_APK_PATH"),
+		"static/goshelf.apk",
+		"/app/static/goshelf.apk",
+		"/configs/goshelf/goshelf.apk",
+	}
+	for _, p := range cands {
+		if p == "" {
+			continue
+		}
+		st, err := os.Stat(p)
+		if err == nil && !st.IsDir() && st.Size() > 0 {
+			return p
+		}
+	}
 	if p := os.Getenv("ANDROID_APK_PATH"); p != "" {
 		return p
 	}
